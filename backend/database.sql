@@ -1,0 +1,23 @@
+CREATE DATABASE asistente_virtual_daw;
+USE asistente_virtual_daw;
+
+CREATE TABLE usuarios (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE progreso_nivel0 (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  credenciales BOOLEAN DEFAULT FALSE,
+  fp_distancia BOOLEAN DEFAULT FALSE,
+  correo BOOLEAN DEFAULT FALSE,
+  microsoft365 BOOLEAN DEFAULT FALSE,
+  asignaturas BOOLEAN DEFAULT FALSE,
+  calendario BOOLEAN DEFAULT FALSE,
+  convocatorias BOOLEAN DEFAULT FALSE,
+  becas BOOLEAN DEFAULT FALSE,
+  FOREIGN KEY (user_id) REFERENCES usuarios(id) ON DELETE CASCADE
+);
