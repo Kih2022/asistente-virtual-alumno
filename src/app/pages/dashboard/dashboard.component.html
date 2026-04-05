@@ -1,51 +1,37 @@
-<div class="container mt-5">
-    <h1 class="text-center">Asistente Virtual DAW</h1>
-    <p class="text-center text-muted">Bienvenid@ al panel inicial</p>
-</div>
+<div class="dashboard-minimal container mt-5">
+    <h1 class="main-title">Asistente Virtual DAW</h1>
+    <p class="main-subtitle">
+        Completa los recursos de incorporación. Cada vez que abras y completes uno, tu progreso avanzará.
+    </p>
 
-<div class="row g-4">
-    <div class="col-12 col-lg-8">
-        <div class="p-4 bg-light rounded border">
-            <h2 class="h4 mb-2">Bienvenida</h2>
-            <p class="text-muted mb-3">
-                Este asistente te guía en tu incorporación al ciclo a distancia.
-                Avanza por niveles y marca cada paso como completado.
-            </p>
+    <div class="progress-block">
+        <div class="progress-header">
+            <span>Progreso general</span>
+            <strong>{{ porcentaje }}%</strong>
+        </div>
 
-            <div class="d-flex gap-2 flex-wrap">
-                <button class="btn btn-primary" routerLink="/nivel-0">Empezar Nivel 0</button>
-                <button class="btn btn-outline-secondary" routerLink="/dashboard">Ver progreso</button>
-            </div>
-
-            <hr />
-
-            <div class="d-flex gap-2 flex-wrap">
-                <button class="btn btn-success" (click)="completar('credenciales')">Credenciales</button>
-                <button class="btn btn-success" (click)="completar('correo')">Correo</button>
-                <button class="btn btn-success" (click)="completar('microsoft365')">Microsoft 365</button>
-            </div>
+        <div class="progress-track">
+            <div class="progress-fill" [style.width.%]="porcentaje"></div>
         </div>
     </div>
 
-    <div class="col-12 col-lg-4">
-        <div class="p-4 rounded border">
-            <h3 class="h6 text-muted">Estado</h3>
+    <div class="completion-message" *ngIf="porcentaje === 100">
+        <h2>¡Enhorabuena! 🎉</h2>
+        <p>
+            Ya estás preparado para iniciar el Ciclo Superior de Desarrollo de Aplicaciones Web.
+        </p>
+        <p>
+            Has completado todos los recursos del Nivel 0. Puedes volver a consultarlos en cualquier momento.
+        </p>
+    </div>
 
-            <div class="d-flex justify-content-between">
-                <span>Nivel actual</span>
-                <strong>Nivel 0</strong>
-            </div>
-
-            <div class="d-flex justify-content-between">
-                <span>Progreso</span>
-                <strong>{{ porcentaje }}%</strong>
-            </div>
-
-            <hr />
-
-            <div class="text-muted small">
-                Consejos: completa los pasos en orden para no perderte.
-            </div>
-        </div>
+    <div class="buttons-grid">
+        <button *ngFor="let resource of resources" class="resource-btn" [class.completed]="resource.completed"
+            (click)="openResource(resource)">
+            <span class="resource-name">{{ resource.title }}</span>
+            <span class="resource-status">
+                {{ resource.completed ? 'Completado' : 'Abrir' }}
+            </span>
+        </button>
     </div>
 </div>

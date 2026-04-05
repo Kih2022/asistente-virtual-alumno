@@ -1,0 +1,26 @@
+<div class="resource-card" [class.completed]="completed">
+    <div class="resource-card__content">
+        <h3 class="resource-card__title">{{ title }}</h3>
+        <p class="resource-card__description">{{ description }}</p>
+
+        <div class="resource-card__meta">
+            <span class="resource-card__badge">
+                {{ type === 'pdf' ? 'PDF' : 'Enlace' }}
+            </span>
+
+            <span class="resource-card__status" *ngIf="completed">
+                Completado
+            </span>
+        </div>
+    </div>
+
+    <div class="resource-card__actions">
+        <button class="btn-open" (click)="openResource()">
+            Abrir recurso
+        </button>
+
+        <button class="btn-complete" (click)="markAsCompleted()" [disabled]="completed">
+            {{ completed ? 'Ya completado' : 'Marcar como completado' }}
+        </button>
+    </div>
+</div>
