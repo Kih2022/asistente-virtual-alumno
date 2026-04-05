@@ -4,7 +4,7 @@ const progressController = require('../controllers/progress.controller');
 const authMiddleware = require('../middleware/auth.middleware');
 
 // Prueba temporal sin middleware
-router.get('/', progressController.getProgress);
+router.get('/', authMiddleware, progressController.getProgress);
 
 // Ruta protegida
 router.post('/step', authMiddleware, progressController.updateStep);
