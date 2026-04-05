@@ -18,15 +18,28 @@ export class DashboardComponent implements OnInit {
   }
 
   loadProgress(): void {
-    this.progressService.getProgress().subscribe((res: any) => {
-      this.progreso = res.progreso;
-      this.porcentaje = res.percentage;
+    this.progressService.getProgress().subscribe({
+      next: (res: any) => {
+        console.log('GET progress:', res);
+        this.progreso = res.progreso;
+        this.porcentaje = res.percentage ?? 0;
+      },
+      error: (err) => {
+        console.error('Error al cargar progreso:', err);
+      }
     });
   }
 
   completar(step: string): void {
-    this.progressService.updateStep(step).subscribe(() => {
-      this.loadProgress();
+    this.progressService.updateStep(step).subscribe({
+      next: (res: any) => {
+        console.log('POST step:', res);
+        this.loadProgress();
+      },
+      error: (err) => {
+        console.error('Error al completar paso:', err);
+        alert('No se pudo actualizar el progreso');
+      }
     });
   }
 }
