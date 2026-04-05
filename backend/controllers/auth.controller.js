@@ -33,6 +33,7 @@ exports.register = async (req, res) => {
 
         res.status(201).json({ message: 'Usuario registrado correctamente' });
     } catch (error) {
+        console.error('Error en register:', error);
         res.status(500).json({ message: 'Error al registrar usuario' });
     }
 };
@@ -78,6 +79,7 @@ exports.login = async (req, res) => {
             }
         });
     } catch (error) {
+        console.error('Error en login:', error);
         res.status(500).json({ message: 'Error al iniciar sesión' });
     }
 };

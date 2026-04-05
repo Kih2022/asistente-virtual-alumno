@@ -1,6 +1,6 @@
 <div class="container mt-5">
     <h1 class="text-center">Asistente Virtual DAW</h1>
-    <p class="text-center text-muted"> Bienvenid@ al panel Inicial</p>
+    <p class="text-center text-muted">Bienvenid@ al panel inicial</p>
 </div>
 
 <div class="row g-4">
@@ -14,7 +14,15 @@
 
             <div class="d-flex gap-2 flex-wrap">
                 <button class="btn btn-primary" routerLink="/nivel-0">Empezar Nivel 0</button>
-                <button class="btn btn-outline-secondary">Ver progreso</button>
+                <button class="btn btn-outline-secondary" routerLink="/dashboard">Ver progreso</button>
+            </div>
+
+            <hr />
+
+            <div class="d-flex gap-2 flex-wrap">
+                <button class="btn btn-success" (click)="completar('credenciales')">Credenciales</button>
+                <button class="btn btn-success" (click)="completar('correo')">Correo</button>
+                <button class="btn btn-success" (click)="completar('microsoft365')">Microsoft 365</button>
             </div>
         </div>
     </div>
@@ -22,15 +30,19 @@
     <div class="col-12 col-lg-4">
         <div class="p-4 rounded border">
             <h3 class="h6 text-muted">Estado</h3>
+
             <div class="d-flex justify-content-between">
                 <span>Nivel actual</span>
                 <strong>Nivel 0</strong>
             </div>
+
             <div class="d-flex justify-content-between">
                 <span>Progreso</span>
-                <strong>0%</strong>
+                <strong>{{ porcentaje }}%</strong>
             </div>
+
             <hr />
+
             <div class="text-muted small">
                 Consejos: completa los pasos en orden para no perderte.
             </div>
