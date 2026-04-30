@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'https://asistente-virtual-alumno.onrender.com/api/auth';
+  private apiUrl = 'https://asistente-virtual-backend-production-405d.up.railway.app/api/auth';
 
   constructor(private http: HttpClient) { }
 
