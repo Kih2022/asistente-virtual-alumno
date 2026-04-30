@@ -6,7 +6,7 @@ import { AuthService } from './auth.service';
   providedIn: 'root'
 })
 export class ProgressService {
-  private apiUrl = 'http://localhost:3000/api/progress';
+  private apiUrl = 'https://asistente-virtual-alumno.onrender.com/api/progress';
 
   constructor(
     private http: HttpClient,
