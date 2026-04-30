@@ -12,6 +12,7 @@ import { FooterComponent } from './layout/footer/footer.component';
 import { Nivel0Component } from './pages/nivel-0/nivel-0.component';
 import { LoginComponent } from './pages/login/login.component';
 import { ResourceCardComponent } from './components/resource-card/resource-card.component';
+import { HomeComponent } from './pages/home/home.component';
 
 @NgModule({
   declarations: [
@@ -21,7 +22,8 @@ import { ResourceCardComponent } from './components/resource-card/resource-card.
     FooterComponent,
     Nivel0Component,
     LoginComponent,
-    ResourceCardComponent
+    ResourceCardComponent,
+    HomeComponent
   ],
   imports: [
     BrowserModule,

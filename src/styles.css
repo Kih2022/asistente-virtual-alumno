@@ -1,1 +1,66 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+    --bg: #f7f3eb;
+    --panel: #efe7da;
+    --card: #fffdf9;
+    --blue: #245c87;
+    --blue-dark: #1d4768;
+    --blue-soft: #dbe7f0;
+    --text: #243746;
+    --muted: #667784;
+    --line: #e5d9c9;
+    --sand: #d5c5b1;
+    --success: #2f7d5c;
+    --success-soft: #dff1e7;
+    --shadow: 0 14px 35px rgba(36, 92, 135, 0.08);
+    --radius-xl: 28px;
+    --radius-lg: 22px;
+    --radius-md: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+body {
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.page-shell {
+    width: min(1280px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+.section-title {
+    margin: 0;
+    font-size: 2rem;
+    color: var(--blue-dark);
+}
+
+.section-text {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+}

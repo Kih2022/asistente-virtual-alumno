@@ -1,26 +1,47 @@
-<div class="resource-card" [class.completed]="completed">
-    <div class="resource-card__content">
-        <h3 class="resource-card__title">{{ title }}</h3>
-        <p class="resource-card__description">{{ description }}</p>
+<!--<article class="resource-card" [class.completed]="resource.completed">
+    <div class="resource-top">
+        <h3>{{ resource.title }}</h3>
 
-        <div class="resource-card__meta">
-            <span class="resource-card__badge">
-                {{ type === 'pdf' ? 'PDF' : 'Enlace' }}
-            </span>
-
-            <span class="resource-card__status" *ngIf="completed">
-                Completado
-            </span>
-        </div>
+        <span class="status-pill" [class.is-completed]="resource.completed">
+            {{ resource.completed ? 'Completado' : 'Pendiente' }}
+        </span>
     </div>
 
-    <div class="resource-card__actions">
-        <button class="btn-open" (click)="openResource()">
+    <p class="resource-description">
+        {{ resource.description }}
+    </p>
+
+    <div class="resource-actions">
+        <button class="resource-button primary" (click)="openResource.emit()">
             Abrir recurso
         </button>
 
-        <button class="btn-complete" (click)="markAsCompleted()" [disabled]="completed">
-            {{ completed ? 'Ya completado' : 'Marcar como completado' }}
+        <button class="resource-button secondary" (click)="openGuide.emit()">
+            Leer guía
         </button>
     </div>
-</div>
+</article>-->
+
+<article class="resource-card" [class.completed]="resource.completed">
+    <div class="resource-top">
+        <h3>{{ resource.title }}</h3>
+
+        <span class="status-pill" [class.is-completed]="resource.completed">
+            {{ resource.completed ? 'Completado' : 'Pendiente' }}
+        </span>
+    </div>
+
+    <p class="resource-description">
+        {{ resource.description }}
+    </p>
+
+    <div class="resource-actions">
+        <button class="resource-button primary" (click)="openResource.emit()">
+            Abrir recurso
+        </button>
+
+        <button class="resource-button secondary" (click)="openGuide.emit()">
+            Leer guía
+        </button>
+    </div>
+</article>

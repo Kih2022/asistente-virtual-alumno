@@ -1,37 +1,52 @@
-<div class="dashboard-minimal container mt-5">
-    <h1 class="main-title">Asistente Virtual DAW</h1>
-    <p class="main-subtitle">
-        Completa los recursos de incorporación. Cada vez que abras y completes uno, tu progreso avanzará.
-    </p>
+<section class="dashboard-page">
+    <div class="page-shell dashboard-shell">
+        <section class="hero-panel">
+            <!--<div class="hero-copy">
+                <span class="eyebrow">Nivel 0 · Recursos básicos</span>
+                <h1>Tu Asistente Virtual DAW</h1>
+                <p>
+                    Consulta los recursos esenciales del inicio del ciclo. Cada bloque incluye el
+                    acceso oficial y una guía rápida en PDF para orientar mejor al alumnado.
+                </p>
+            </div>-->
 
-    <div class="progress-block">
-        <div class="progress-header">
-            <span>Progreso general</span>
-            <strong>{{ porcentaje }}%</strong>
-        </div>
+            <div class="progress-panel">
+                <div class="progress-top">
+                    <div>
+                        <h2>Progreso general</h2>
+                        <p>{{ completedCount }} de {{ resources.length }} recursos revisados</p>
+                    </div>
 
-        <div class="progress-track">
-            <div class="progress-fill" [style.width.%]="porcentaje"></div>
-        </div>
+                    <strong>{{ porcentaje }}%</strong>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-bar-fill" [style.width.%]="porcentaje"></div>
+                </div>
+
+                <div class="completion-message" *ngIf="isCompleted">
+                    ¡Enhorabuena! Ya tienes todos los recursos necesarios para iniciar el ciclo superior de Desarrollo
+                    de Aplicaciones
+                    Web. Los recursos seguirán disponibles siempre que quieras revisarlos de nuevo.
+                </div>
+
+                <button class="reset-button" (click)="resetProgress()">
+                    Reiniciar progreso
+                </button>
+            </div>
+        </section>
+
+        <section class="resources-section">
+            <div class="resources-heading">
+                <h2>Recursos</h2>
+                <!--<p>Abre el recurso oficial o consulta la guía explicativa.</p>-->
+            </div>
+
+            <div class="resources-grid">
+                <app-resource-card *ngFor="let resource of resources" [resource]="resource"
+                    (openResource)="openOfficial(resource)" (openGuide)="openGuide(resource)">
+                </app-resource-card>
+            </div>
+        </section>
     </div>
-
-    <div class="completion-message" *ngIf="porcentaje === 100">
-        <h2>¡Enhorabuena! 🎉</h2>
-        <p>
-            Ya estás preparado para iniciar el Ciclo Superior de Desarrollo de Aplicaciones Web.
-        </p>
-        <p>
-            Has completado todos los recursos del Nivel 0. Puedes volver a consultarlos en cualquier momento.
-        </p>
-    </div>
-
-    <div class="buttons-grid">
-        <button *ngFor="let resource of resources" class="resource-btn" [class.completed]="resource.completed"
-            (click)="openResource(resource)">
-            <span class="resource-name">{{ resource.title }}</span>
-            <span class="resource-status">
-                {{ resource.completed ? 'Completado' : 'Abrir' }}
-            </span>
-        </button>
-    </div>
-</div>
+</section>

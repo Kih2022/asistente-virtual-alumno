@@ -3,8 +3,9 @@ import { ProgressService } from '../../services/progress.service';
 
 interface ResourceItem {
   title: string;
-  type: 'url' | 'pdf';
-  link: string;
+  description: string;
+  officialLink: string;
+  guidePdf: string;
   stepKey:
   | 'credenciales'
   | 'fp_distancia'
@@ -28,58 +29,66 @@ export class DashboardComponent implements OnInit {
 
   resources: ResourceItem[] = [
     {
-      title: 'Credenciales',
-      type: 'url',
-      link: 'https://www.google.com',
+      title: 'Admisión y Matrícula',
+      description: 'Acceso inicial y documentación básica.',
+      officialLink: 'https://www.educa.jcyl.es/educacyl/cm/usuarios?locale=es_ES',
+      guidePdf: 'assets/docs/admision-matricula.pdf',
       stepKey: 'credenciales',
       completed: false
     },
     {
-      title: 'FP Distancia',
-      type: 'url',
-      link: 'https://www.google.com',
+      title: 'Registro Plataforma',
+      description: 'Primer acceso a FP a distancia.',
+      officialLink: 'https://www.educa.jcyl.es/es/gestion-claves-alumnos-mayores',
+      guidePdf: 'assets/docs/registro-plataforma.pdf',
       stepKey: 'fp_distancia',
       completed: false
     },
     {
-      title: 'Correo',
-      type: 'url',
-      link: 'https://www.google.com',
-      stepKey: 'correo',
-      completed: false
-    },
-    {
-      title: 'Microsoft 365',
-      type: 'url',
-      link: 'https://www.microsoft.com/es-es/microsoft-365',
+      title: 'Activación Microsoft 365',
+      description: 'Activación y herramientas principales.',
+      officialLink: 'https://www.microsoft.com/es-es/microsoft-365',
+      guidePdf: 'assets/docs/activacion-microsoft365.pdf',
       stepKey: 'microsoft365',
       completed: false
     },
     {
-      title: 'Asignaturas',
-      type: 'url',
-      link: 'https://www.google.com',
-      stepKey: 'asignaturas',
-      completed: false
-    },
-    {
-      title: 'Calendario',
-      type: 'pdf',
-      link: 'assets/docs/calendario.pdf',
+      title: 'Calendario Escolar',
+      description: 'Fechas importantes del curso.',
+      officialLink: 'https://www.educa.jcyl.es/es/calendario-escolar',
+      guidePdf: 'assets/docs/calendario-escolar.pdf',
       stepKey: 'calendario',
       completed: false
     },
     {
-      title: 'Convocatorias',
-      type: 'pdf',
-      link: 'assets/docs/guia-convocatorias.pdf',
+      title: 'Presentación curso',
+      description: 'Información general de bienvenida.',
+      officialLink: 'http://cifpponferrada.centros.educa.jcyl.es/sitio/upload/PRESENTACION_DISTANCIA_2025-2026_1.pdf',
+      guidePdf: 'assets/docs/presentacion-curso.pdf',
+      stepKey: 'correo',
+      completed: false
+    },
+    {
+      title: 'Convalidaciones',
+      description: 'Reconocimiento y validación de módulos.',
+      officialLink: 'http://cifpponferrada.centros.educa.jcyl.es/sitio/upload/convalida-modulos_1.pdf',
+      guidePdf: 'assets/docs/convalidaciones.pdf',
+      stepKey: 'asignaturas',
+      completed: false
+    },
+    {
+      title: 'Renuncia a Convocatoria',
+      description: 'Procedimiento y condiciones básicas.',
+      officialLink: 'http://cifpponferrada.centros.educa.jcyl.es/sitio/upload/renuncia-convocatoria.pdf',
+      guidePdf: 'assets/docs/renuncia-convocatoria.pdf',
       stepKey: 'convocatorias',
       completed: false
     },
     {
       title: 'Becas',
-      type: 'url',
-      link: 'https://www.becaseducacion.gob.es/',
+      description: 'Ayudas y apoyo económico.',
+      officialLink: 'https://www.tramitacastillayleon.jcyl.es/web/jcyl/AdministracionElectronica/es/Plantilla100Detalle/1251181050732/Ayuda012/1285551832886/Propuesta',
+      guidePdf: 'assets/docs/becas.pdf',
       stepKey: 'becas',
       completed: false
     }
@@ -89,6 +98,14 @@ export class DashboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadProgress();
+  }
+
+  get completedCount(): number {
+    return this.resources.filter(resource => resource.completed).length;
+  }
+
+  get isCompleted(): boolean {
+    return this.porcentaje === 100;
   }
 
   loadProgress(): void {
@@ -107,21 +124,27 @@ export class DashboardComponent implements OnInit {
   syncCompletedResources(): void {
     if (!this.progreso) return;
 
-    this.resources = this.resources.map((resource) => ({
+    this.resources = this.resources.map(resource => ({
       ...resource,
       completed: Boolean(this.progreso[resource.stepKey])
     }));
   }
 
-  openResource(resource: ResourceItem): void {
-    if (resource.completed) {
-      window.open(resource.link, '_blank');
-      return;
-    }
+  openOfficial(resource: ResourceItem): void {
+    window.open(resource.officialLink, '_blank', 'noopener');
+    this.markStepIfNeeded(resource);
+  }
+
+  openGuide(resource: ResourceItem): void {
+    window.open(resource.guidePdf, '_blank', 'noopener');
+    this.markStepIfNeeded(resource);
+  }
+
+  markStepIfNeeded(resource: ResourceItem): void {
+    if (resource.completed) return;
 
     this.progressService.updateStep(resource.stepKey).subscribe({
       next: () => {
-        window.open(resource.link, '_blank');
         this.loadProgress();
       },
       error: (err) => {
@@ -130,4 +153,20 @@ export class DashboardComponent implements OnInit {
       }
     });
   }
+
+  resetProgress(): void {
+    const confirmReset = confirm('¿Quieres reiniciar el progreso?');
+    if (!confirmReset) return;
+
+    this.progressService.resetProgress().subscribe({
+      next: () => {
+        this.loadProgress();
+      },
+      error: (err) => {
+        console.error('Error al reiniciar progreso:', err);
+        alert('No se pudo reiniciar el progreso');
+      }
+    });
+  }
 }
+

@@ -9,4 +9,7 @@ router.get('/', authMiddleware, progressController.getProgress);
 // Ruta protegida
 router.post('/step', authMiddleware, progressController.updateStep);
 
+//Botón reset
+router.post('/reset', authMiddleware, progressController.resetProgress);
+
 module.exports = router;

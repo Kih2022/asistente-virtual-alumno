@@ -8,28 +8,30 @@ import { AuthService } from '../../services/auth.service';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
+  loginData = {
+    email: '',
+    password: ''
+  };
 
-  email = '';
-  password = '';
+  errorMessage = '';
 
   constructor(
     private authService: AuthService,
     private router: Router
   ) { }
 
-  login() {
-    this.authService.login({
-      email: this.email,
-      password: this.password
-    }).subscribe({
+  onSubmit(): void {
+    this.errorMessage = '';
+
+    this.authService.login(this.loginData).subscribe({
       next: (res: any) => {
-        this.authService.saveToken(res.token);
-        console.log('Login correcto', res);
+        if (res.token) {
+          localStorage.setItem('token', res.token);
+        }
         this.router.navigate(['/dashboard']);
       },
-      error: (err) => {
-        console.error('Error en login', err);
-        alert('Login incorrecto o error de conexión con el backend');
+      error: () => {
+        this.errorMessage = 'Correo o contraseña incorrectos';
       }
     });
   }

@@ -6,7 +6,6 @@ import { AuthService } from './auth.service';
   providedIn: 'root'
 })
 export class ProgressService {
-
   private apiUrl = 'http://localhost:3000/api/progress';
 
   constructor(
@@ -16,6 +15,7 @@ export class ProgressService {
 
   private getHeaders() {
     const token = this.authService.getToken();
+
     return {
       headers: new HttpHeaders({
         Authorization: `Bearer ${token}`
@@ -31,6 +31,14 @@ export class ProgressService {
     return this.http.post(
       `${this.apiUrl}/step`,
       { step },
+      this.getHeaders()
+    );
+  }
+
+  resetProgress() {
+    return this.http.post(
+      `${this.apiUrl}/reset`,
+      {},
       this.getHeaders()
     );
   }

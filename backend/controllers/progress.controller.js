@@ -90,3 +90,39 @@ exports.updateStep = async (req, res) => {
         res.status(500).json({ message: 'Error al actualizar progreso' });
     }
 };
+
+exports.resetProgress = async (req, res) => {
+    try {
+        const userId = req.user.id;
+
+        await pool.query(
+            `UPDATE progreso_nivel0
+             SET credenciales = false,
+                 fp_distancia = false,
+                 correo = false,
+                 microsoft365 = false,
+                 asignaturas = false,
+                 calendario = false,
+                 convocatorias = false,
+                 becas = false
+             WHERE user_id = ?`,
+            [userId]
+        );
+
+        const [rows] = await pool.query(
+            'SELECT * FROM progreso_nivel0 WHERE user_id = ?',
+            [userId]
+        );
+
+        const progreso = rows[0];
+
+        res.json({
+            message: 'Progreso reiniciado correctamente',
+            progreso,
+            percentage: 0
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Error al reiniciar progreso' });
+    }
+};

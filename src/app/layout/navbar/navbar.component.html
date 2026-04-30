@@ -1,16 +1,14 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container"><a class="navbar-brand fw-semibold" href="#">Asistente Virtual DAW
-        </a>
+<nav class="topbar">
+    <div class="topbar-shell">
+        <a routerLink="/" class="brand">Asistente Virtual DAW</a>
+
+        <div class="topbar-links">
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                Inicio
+            </a>
+            <a routerLink="/login" routerLinkActive="active">
+                Acceso
+            </a>
+        </div>
     </div>
 </nav>
-
-<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain"
-    aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon">
-    </span>
-</button>
-
-<div class="collapse navbar-collapse" id="navMain">
-    <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><span class="nav-link disable">Modo demo</span></li>
-    </ul>
-</div>

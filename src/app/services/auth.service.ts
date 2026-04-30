@@ -5,20 +5,19 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class AuthService {
-
   private apiUrl = 'http://localhost:3000/api/auth';
 
   constructor(private http: HttpClient) { }
 
-  login(data: any) {
+  login(data: { email: string; password: string }) {
     return this.http.post(`${this.apiUrl}/login`, data);
   }
 
-  saveToken(token: string) {
-    localStorage.setItem('token', token);
+  getToken(): string | null {
+    return localStorage.getItem('token');
   }
 
-  getToken() {
-    return localStorage.getItem('token');
+  logout(): void {
+    localStorage.removeItem('token');
   }
 }

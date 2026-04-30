@@ -1,6 +1,47 @@
-<h2>Login</h2>
+<section class="login-page">
+    <!--<header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">Asistente Virtual DAW</div>
 
-<input [(ngModel)]="email" placeholder="Email">
-<input [(ngModel)]="password" type="password" placeholder="Password">
+            <nav class="top-nav">
+                <a routerLink="/">Inicio</a>
+                <a routerLink="/login" class="active">Acceso</a>
+            </nav>
+        </div>
+    </header>-->
 
-<button (click)="login()">Login</button>
+    <main class="login-main">
+        <section class="login-card">
+            <span class="login-badge">Acceso al asistente</span>
+
+            <h1>Iniciar sesión</h1>
+
+            <p class="login-intro">
+                Accede a tu espacio de inicio de curso para consultar recursos, abrir guías
+                y guardar tu progreso.
+            </p>
+
+            <form class="login-form" (ngSubmit)="onSubmit()">
+                <div class="field">
+                    <label for="email">Correo electrónico</label>
+                    <input id="email" name="email" type="email" [(ngModel)]="loginData.email"
+                        placeholder="demo@test.com" required />
+                </div>
+
+                <div class="field">
+                    <label for="password">Contraseña</label>
+                    <input id="password" name="password" type="password" [(ngModel)]="loginData.password"
+                        placeholder="••••••••" required />
+                </div>
+
+                <button type="submit" class="login-button">
+                    Entrar al asistente
+                </button>
+
+                <p class="error-message" *ngIf="errorMessage">
+                    {{ errorMessage }}
+                </p>
+            </form>
+        </section>
+    </main>
+</section>
