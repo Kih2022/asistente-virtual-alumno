@@ -31,7 +31,7 @@ export class DashboardComponent implements OnInit {
     {
       title: 'Admisión y Matrícula',
       description: 'Acceso inicial y documentación básica.',
-      officialLink: 'https://www.educa.jcyl.es/educacyl/cm/usuarios?locale=es_ES',
+      officialLink: 'http://cifpponferrada.centros.educa.jcyl.es/sitio/index.cgi?wid_seccion=16&wid_item=91',
       guidePdf: 'assets/docs/admision-matricula.pdf',
       stepKey: 'credenciales',
       completed: false
@@ -77,6 +77,14 @@ export class DashboardComponent implements OnInit {
       completed: false
     },
     {
+      title: 'Becas',
+      description: 'Ayudas y apoyo económico.',
+      officialLink: 'https://www.tramitacastillayleon.jcyl.es/web/jcyl/AdministracionElectronica/es/Plantilla100Detalle/1251181050732/Ayuda012/1285551832886/Propuesta',
+      guidePdf: 'assets/docs/becas.pdf',
+      stepKey: 'becas',
+      completed: false
+    },
+    {
       title: 'Renuncia a Convocatoria',
       description: 'Procedimiento y condiciones básicas.',
       officialLink: 'http://cifpponferrada.centros.educa.jcyl.es/sitio/upload/renuncia-convocatoria.pdf',
@@ -84,14 +92,6 @@ export class DashboardComponent implements OnInit {
       stepKey: 'convocatorias',
       completed: false
     },
-    {
-      title: 'Becas',
-      description: 'Ayudas y apoyo económico.',
-      officialLink: 'https://www.tramitacastillayleon.jcyl.es/web/jcyl/AdministracionElectronica/es/Plantilla100Detalle/1251181050732/Ayuda012/1285551832886/Propuesta',
-      guidePdf: 'assets/docs/becas.pdf',
-      stepKey: 'becas',
-      completed: false
-    }
   ];
 
   constructor(private progressService: ProgressService) { }
